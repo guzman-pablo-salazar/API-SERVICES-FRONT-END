@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="es">
+<head>
+    <title>Mis tareas</title>
+    <link rel="stylesheet" href="{% static 'tareas/estilos.css' %}">
+</head>
+<body>
+    <h1>Mis tareas</h1>
+     {% if error%}
+        <p class ="error">
+            {{ error }}
+        </p>  
+    {% for tarea in tareas %}
+        <div class="tarea {% if tarea.hecha %}hecha{% endif %}">
+            {{ tarea.titulo }}
+        </div>
+    {% empty %}
+        <p>No hay tareas.</p>
+    {% endfor %}
+   
+</body>
+</html>
