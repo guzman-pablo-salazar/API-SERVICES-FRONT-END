@@ -1,0 +1,24 @@
+/* tareas/static/tareas/estilos.css */
+
+body {
+    font-family: sans-serif;
+    max-width: 600px;
+    margin: 40px auto;
+}
+
+.tarea {
+    padding: 8px;
+    margin-bottom: 8px;
+    border-radius: 8px;
+    background: #f0f0f0;
+}
+
+.hecha {
+    text-decoration: line-through;
+    color: gray;
+}
+
+.error {
+
+    color:red;
+}
