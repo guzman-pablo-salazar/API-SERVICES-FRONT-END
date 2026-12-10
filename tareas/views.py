@@ -1,7 +1,9 @@
-from django.shortcuts import render
+from django.shortcuts import render , redirect
+from django.views.decorators.http import require_POST
 from . import api
 import requests
 
+# Create your views here.
 
 def lista(request):
     try :
@@ -15,4 +17,10 @@ def lista(request):
 
     ]
     return render (request, "tareas/lista.html",{"tareas":tareas, "error": error})
-# Create your views here.
+
+@require_POST
+def crear(request):
+    titulo = request.POST["titulo"]
+    api.crear_tareas(titulo)
+    return redirect("lista")
+
