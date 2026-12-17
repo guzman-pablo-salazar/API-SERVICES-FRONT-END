@@ -6,6 +6,8 @@ body {
 
 .tarea {
     padding: 8px;
+    display: flex;
+    justify-content: space-between;
     margin-bottom: 8px;
     border-radius: 8px;
     background: #f0f0f0;
