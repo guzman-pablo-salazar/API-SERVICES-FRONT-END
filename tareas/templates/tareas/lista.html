@@ -3,10 +3,8 @@
 <html lang="es">
 <head>
     <title>Mis tareas</title>
-    <link rel="stylesheet" href="{% static 'tareas/estilos.css' %}">
     <link rel="stylesheet" href="{% static 'tareas/estilos.css' %}?v=2">
 </head>
-
 <body>
     <h1>Mis tareas</h1>
     {% if error %} 
@@ -17,22 +15,19 @@
     {% for tarea in tareas %}
         <div class="tarea {% if tarea.realizada %}hecha{% endif %}">
             {{ tarea.titulo }}
-
-            <!-- contenedor que agrupa los botones y los alinea a la derecha -->
-            <div class="acciones">
+            <div class="botones">
             {% if not tarea.realizada %}
                 <form method="post" action="{% url 'completar' tarea.id %}">
                     {% csrf_token %}
-                    <button class="btn-tarea">Completar</button> <!-- clase bOTON tarea -->
+                    <button class="btn-completar">Completar</button> 
                 </form>
             {% endif %}
             
             <form method="post" action="{% url 'eliminar' tarea.id %}">
                 {% csrf_token %}
-                <button class="btn-tarea">Eliminar</button>
+                <button class="btn-eliminar">Eliminar</button>
             </form>
             </div>
-           
         </div>
     {% empty %}
         <p>No hay tareas.</p>
@@ -41,7 +36,7 @@
     <form method="post" action="{% url 'crear' %}">
         {% csrf_token %}
         <input type="text" name="titulo" required minlength="3">
-        <button type="submit" class="btn-agregar">Agregar</button> <!-- NUEVO: clase btn-agregar -->
+        <button class="btn-agregar">Agregar</button>
     </form>
     {% if messages %}
         <div class="alertas">
